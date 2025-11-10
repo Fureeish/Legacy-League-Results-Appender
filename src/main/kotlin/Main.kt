@@ -1,20 +1,15 @@
 import java.io.File
 
-import io.github.cdimascio.dotenv.dotenv
-
 import models.LeagueStandingsPlayerRecord
 import models.SeasonStandingsPlayerRecord
-
 
 const val MATH_MODE = "$$"
 const val COLUMN_SEPARATOR = "|"
 
 fun main() {
-    val env = dotenv()
-
-    val playerSeasonStandingsPath = env.get("PLAYER_SEASON_STANDINGS_PATH")
-    val newestLeagueStandingsPath = env.get("NEWEST_LEAGUE_STANDINGS_PATH")
-    val seasonNumber = env.get("SEASON_NUMBER").toInt()
+    val playerSeasonStandingsPath = """full standings"""
+    val newestLeagueStandingsPath = """new league"""
+    val seasonNumber = 1
 
     val preamble = getPreamble(playerSeasonStandingsPath)
     val playerSeasonStandings = getPlayerStandings(playerSeasonStandingsPath, SeasonStandingsPlayerRecord)
