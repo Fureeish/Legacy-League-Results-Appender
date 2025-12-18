@@ -3,9 +3,7 @@ package v2.models
 data class PlayerResult(
     val leagueID: LeagueID,
     val player: Player,
-    val wins: Int,
-    val losses: Int,
-    val draws: Int
+    val score: Score?
 ) {
     companion object {
         fun fromLine(id: LeagueID, line: String): PlayerResult {
@@ -16,7 +14,13 @@ data class PlayerResult(
                 .groupValues
                 .map(String::toInt)
 
-            return PlayerResult(id, Player(nameAndSurname), wins, losses, draws)
+            return PlayerResult(id, Player(nameAndSurname), Score(wins, losses, draws))
         }
     }
 }
+
+data class Score(
+    val wins: Int,
+    val losses: Int,
+    val draws: Int
+)
