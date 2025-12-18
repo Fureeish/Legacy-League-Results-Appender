@@ -10,8 +10,9 @@ data class PlayerResult(
             // e.g. | $$ 7. $$  | Filip Kwiatkowski          | $$ 2-2-0 $$ | Affinity           |
 
             val (nameAndSurname, result) = line.split("|").subList(2, 4)
-            val (wins, losses, draws) = Regex("\\d-\\d-\\d").find(result)!!
+            val (wins, losses, draws) = Regex("(\\d)-(\\d)-(\\d)").find(result)!!
                 .groupValues
+                .subList(1, 4)
                 .map(String::toInt)
 
             return PlayerResult(id, Player(nameAndSurname), Score(wins, losses, draws))
