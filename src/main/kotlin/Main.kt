@@ -7,6 +7,10 @@ const val MATH_MODE = "$$"
 const val COLUMN_SEPARATOR = "|"
 
 fun main() {
+
+}
+
+fun firstVersion() {
     val playerSeasonStandingsPath = """..."""
     val newestLeagueStandingsPath = """..."""
     val seasonNumber = 2
