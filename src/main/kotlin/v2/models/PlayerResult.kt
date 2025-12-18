@@ -26,4 +26,7 @@ data class Score(
     val draws: Int
 ) {
     override fun toString() = "$wins-$losses-$draws"
+
+    val points: Int
+        get() = wins * 3 + draws
 }
