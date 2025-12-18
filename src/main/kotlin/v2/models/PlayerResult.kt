@@ -15,7 +15,7 @@ data class PlayerResult(
                 .subList(1, 4)
                 .map(String::toInt)
 
-            return PlayerResult(id, Player(nameAndSurname), Score(wins, losses, draws))
+            return PlayerResult(id, Player(nameAndSurname.trim()), Score(wins, losses, draws))
         }
     }
 }
@@ -24,4 +24,6 @@ data class Score(
     val wins: Int,
     val losses: Int,
     val draws: Int
-)
+) {
+    override fun toString() = "$wins-$losses-$draws"
+}
