@@ -2,12 +2,22 @@ import java.io.File
 
 import models.LeagueStandingsPlayerRecord
 import models.SeasonStandingsPlayerRecord
+import v2.repositories.PlayerResultRepository
 
 const val MATH_MODE = "$$"
 const val COLUMN_SEPARATOR = "|"
 
 fun main() {
+    val playerRepository = PlayerResultRepository()
 
+    val allResults = playerRepository.getWholeSeasonResultsFrom(
+        File("""C:\Users\fk\WebstormProjects\lordsoflegacy.github.io\_posts\Season 2""")
+    )
+
+    allResults.forEach { (player, results) ->
+        print("$player ")
+        println(results.joinToString(separator = COLUMN_SEPARATOR) { "${it.score}" })
+    }
 }
 
 fun firstVersion() {
