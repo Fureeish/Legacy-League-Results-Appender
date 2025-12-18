@@ -7,9 +7,9 @@ const val MATH_MODE = "$$"
 const val COLUMN_SEPARATOR = "|"
 
 fun main() {
-    val playerSeasonStandingsPath = """full standings"""
-    val newestLeagueStandingsPath = """new league"""
-    val seasonNumber = 1
+    val playerSeasonStandingsPath = """..."""
+    val newestLeagueStandingsPath = """..."""
+    val seasonNumber = 2
 
     val preamble = getPreamble(playerSeasonStandingsPath)
     val playerSeasonStandings = getPlayerStandings(playerSeasonStandingsPath, SeasonStandingsPlayerRecord)
