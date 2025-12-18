@@ -6,7 +6,8 @@ import java.io.File
 
 class PlayerResultRepository {
     fun getResultsFromDirectory(seasonDirectory: File): List<PlayerResult> =
-        seasonDirectory.walk()
+        seasonDirectory
+            .walk()
             .maxDepth(1)
             .filter(this::isSingleLeagueResultFile)
             .flatMap { getResultsFromFile(it) }
